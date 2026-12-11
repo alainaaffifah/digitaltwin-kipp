@@ -84,7 +84,9 @@ document.querySelector('#app').innerHTML = `
     </section>
 
     <section class="dashboard-section">
-      <div class="section-heading"><h3>Informasi Peta</h3></div>
+      <div class="section-heading">
+        <h3>Informasi Peta</h3>
+      </div>
       <div class="info-item"><span>Terrain</span><strong>DTM 3D</strong></div>
       <div class="info-item"><span>Visualisasi</span><strong>CesiumJS</strong></div>
       <div class="info-item"><span>Objek bangunan</span><strong>GeoJSON</strong></div>
@@ -184,6 +186,34 @@ document.querySelector('#app').innerHTML = `
       <p id="apiUpdate" class="api-update">Menunggu data API...</p>
     </section>
 
+    <!-- TIM PENGEMBANG -->
+    <section class="dashboard-section team-section">
+      <div class="section-heading">
+        <h3>Tim Pengembang</h3>
+        <span class="section-tag">OUR TEAM</span>
+      </div>
+
+      <div class="team-member">
+        <div class="team-number">01</div>
+        <span>Alaina Affifah</span>
+      </div>
+
+      <div class="team-member">
+        <div class="team-number">02</div>
+        <span>Lintang Agista</span>
+      </div>
+
+      <div class="team-member">
+        <div class="team-number">03</div>
+        <span>Zakira Naila Karomi</span>
+      </div>
+
+      <div class="team-member">
+        <div class="team-number">04</div>
+        <span>Devista Alfianti</span>
+      </div>
+    </section>
+
     <div class="panel-footer">
       DIGITAL TWIN KIPP IKN
       <span>GEOSPATIAL WEB APPLICATION</span>
@@ -230,7 +260,6 @@ document.querySelector('#app').innerHTML = `
 // FUNGSI NAVIGASI KAMERA
 // ==============================
 
-// Zoom ke seluruh area bangunan dengan titik pusat yang sama
 function flyToArea() {
   if (!viewer || !buildingBoundingSphere) return;
 
@@ -247,7 +276,6 @@ function flyToArea() {
   );
 }
 
-// Zoom lebih dekat ke kumpulan bangunan
 function flyToBuildings() {
   if (!viewer || !buildingBoundingSphere) return;
 
@@ -264,7 +292,6 @@ function flyToBuildings() {
   );
 }
 
-// Zoom lebih tinggi untuk melihat area orthophoto
 function flyToOrthophoto() {
   if (!viewer || !buildingBoundingSphere) return;
 
@@ -281,7 +308,6 @@ function flyToOrthophoto() {
   );
 }
 
-// Reset kembali ke tampilan area proyek
 function resetCamera() {
   flyToArea();
 }
@@ -397,9 +423,7 @@ async function initCesium() {
   const statusElement = document.querySelector('#status');
 
   try {
-    // ==========================
     // TERRAIN
-    // ==========================
 
     statusElement.textContent = 'Memuat terrain DTM...';
 
@@ -423,9 +447,7 @@ async function initCesium() {
     viewer.scene.globe.maximumScreenSpaceError = 4;
     viewer.scene.globe.tileCacheSize = 100;
 
-    // ==========================
     // ORTHOPHOTO
-    // ==========================
 
     orthoLayer = viewer.imageryLayers.addImageryProvider(
       new Cesium.UrlTemplateImageryProvider({
@@ -448,9 +470,7 @@ async function initCesium() {
       }
     );
 
-    // ==========================
     // GEOJSON BANGUNAN
-    // ==========================
 
     statusElement.textContent = 'Memuat bangunan...';
 
@@ -471,9 +491,7 @@ async function initCesium() {
     const positions = [];
     const buildingData = [];
 
-    // ==========================
     // MEMBACA POLYGON BANGUNAN
-    // ==========================
 
     buildings.entities.values.forEach((entity) => {
       if (!entity.polygon) return;
@@ -546,9 +564,7 @@ async function initCesium() {
       jumlah++;
     });
 
-    // ==========================
     // SAMPLING ELEVASI DTM
-    // ==========================
 
     statusElement.textContent =
       'Menyesuaikan elevasi bangunan dengan DTM...';
@@ -588,9 +604,7 @@ async function initCesium() {
       });
     }
 
-    // ==========================
     // STATISTIK BANGUNAN
-    // ==========================
 
     document.querySelector('#totalBangunan').textContent =
       jumlah;
@@ -610,9 +624,7 @@ async function initCesium() {
         ? `${tinggiMin.toFixed(2)} m`
         : '0 m';
 
-    // ==========================
     // KONTROL TERRAIN
-    // ==========================
 
     document.querySelector('#terrainToggle').addEventListener(
       'change',
@@ -623,9 +635,7 @@ async function initCesium() {
       }
     );
 
-    // ==========================
     // KONTROL BANGUNAN
-    // ==========================
 
     document.querySelector('#buildingToggle').addEventListener(
       'change',
@@ -634,9 +644,7 @@ async function initCesium() {
       }
     );
 
-    // ==========================
-    // HITUNG BATAS AREA BANGUNAN
-    // ==========================
+    // BATAS AREA BANGUNAN
 
     if (positions.length > 0) {
       buildingBoundingSphere =
@@ -647,7 +655,6 @@ async function initCesium() {
         radius: buildingBoundingSphere.radius
       });
 
-      // Tampilan awal menggunakan fungsi Zoom to Area
       flyToArea();
 
     } else {
@@ -656,9 +663,7 @@ async function initCesium() {
       );
     }
 
-    // ==========================
     // EVENT TOMBOL NAVIGASI
-    // ==========================
 
     document.querySelector('#zoomArea').addEventListener(
       'click',
